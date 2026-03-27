@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodMate — Playlists</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="image.png" alt="MoodMate Logo" class="logo">
+      <h1>MoodMate</h1>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="playlists.html">Playlists</a>
+      <a href="movies.html">Movies</a>
+      <a href="music.html">Music</a>
+      <a href="games.html">Games</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </div>
+</nav>
+  <div class="container">
+    <section class="header">
+      <div class="hero">
+        <h2>Explore playlists</h2>
+        <p>Filter by mood, type, language, year, rating. Click a card for full details.</p>
+        <div class="toolbar">
+          <select id="mood" class="select">
+            <option value="">Any mood</option>
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="romantic">Romantic</option>
+            <option value="relaxed">Relaxed</option>
+            <option value="scared">Scared</option>
+            <option value="energetic">Energetic</option>
+          </select>
+          <select id="type" class="select">
+            <option value="movies">Movies</option>
+            <option value="music">Music</option>
+          </select>
+          <input id="search" class="input" placeholder="Search title or artist..." />
+          <select id="language" class="select">
+            <option value="">Any language</option>
+            <option>English</option>
+            <option>French</option>
+            <option>Japanese</option>
+          </select>
+          <select id="minYear" class="select">
+            <option value="">Min year</option>
+            <option>1980</option><option>1990</option><option>2000</option><option>2010</option><option>2020</option>
+          </select>
+          <select id="minRating" class="select">
+            <option value="">Min rating</option>
+            <option>6.5</option><option>7.0</option><option>7.5</option><option>8.0</option><option>8.5</option>
+          </select>
+          <button id="clear" class="btn">Clear</button>
+        </div>
+      </div>
+      <div class="summary">
+        <h3>Favorites</h3>
+        <p>Your saved items appear here—remove or click for details.</p>
+        <div id="favoritesList" class="grid"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3 id="listTitle">Results</h3>
+      <div id="results" class="grid"></div>
+    </section>
+  </div>
+
+  <footer class="footer">© MoodMate — playlists</footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="playlists.js"></script>
+</body>
+</html>

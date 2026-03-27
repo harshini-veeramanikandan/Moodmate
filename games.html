@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodMate — Games</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="image.png" alt="MoodMate Logo" class="logo">
+      <h1>MoodMate</h1>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="playlists.html">Playlists</a>
+      <a href="movies.html">Movies</a>
+      <a href="music.html">Music</a>
+      <a href="games.html">Games</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+    <section class="header">
+      <div class="hero">
+        <h2>MoodMate Games</h2>
+        <p>Original, mood-based mini-games. Pick one to play.</p>
+        <div class="grid">
+          <a class="card" href="alterego.html"><div class="body"><div class="title">🔥 Alter-Ego Mood Game</div><div class="meta">Who are you today? Map to moods.</div></div></a>
+          <a class="card" href="color-mood.html"><div class="body"><div class="title">🎨 Color → Mood Translator</div><div class="meta">Pick colors, get moods.</div></div></a>
+          <a class="card" href="timeline.html"><div class="body"><div class="title">🧠 Mood Timeline</div><div class="meta">Plan your day’s emotions.</div></div></a>
+          <a class="card" href="emotion-decoder.html"><div class="body"><div class="title">🧠 Emotion Decoder</div><div class="meta">Type a sentence, decode mood.</div></div></a>
+          <a class="card" href="fortune.html"><div class="body"><div class="title">🔮 Mood Fortune Teller</div><div class="meta">Predict your vibe & picks.</div></div></a>
+        </div>
+      </div>
+      <div class="summary">
+        <h3>Tip</h3>
+        <p>Favorites you save from picks still show in Playlists.</p>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">© MoodMate — games</footer>
+
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => { applyMoodTheme("energetic"); renderNavUser(); });
+  </script>
+</body>
+</html>

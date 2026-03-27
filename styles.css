@@ -1,0 +1,147 @@
+:root { 
+  --bg: #0f1115; 
+  --panel: #151821; 
+  --text: #e8ecf2; 
+  --muted: #9aa4b2; 
+  --accent: #7c4dff; 
+  --accent-2: #22d3ee;
+  --happy: #ffd54f; 
+  --sad: #90caf9; 
+  --romantic: #f48fb1; 
+  --adventurous: #80cbc4; 
+  --relaxed: #b39ddb; 
+  --scared: #ef9a9a;
+  --card-bg: #1b1f2a; 
+  --card-border: #283046;
+  --ok: #34d399; 
+  --danger: #ef4444; 
+}
+
+* { box-sizing: border-box; } 
+
+html, body { 
+  margin: 0; 
+  padding: 0; 
+  background: var(--bg); 
+  color: var(--text); 
+  font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif; 
+  /* Lengthens the page even when content is sparse */
+  min-height: 120vh; 
+  display: flex;
+  flex-direction: column;
+} 
+
+a { color: var(--accent-2); text-decoration: none; } 
+a:hover { text-decoration: underline; }
+
+.container { 
+  max-width: 1200px; 
+  margin: 0 auto; 
+  padding: 24px; 
+  flex-grow: 1; /* Pushes footer down if page is empty */
+}
+
+/* Nav */ 
+.nav { position: sticky; top: 0; z-index: 1000; background: linear-gradient(180deg, rgba(15,17,21,.9), rgba(15,17,21,.7)); backdrop-filter: blur(8px); border-bottom: 1px solid #202434; } 
+.nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 12px 24px; } 
+.brand { display: flex; gap: 10px; align-items: center; } 
+.logo { width: 36px; height: 36px; border-radius: 10px; background: linear-gradient(135deg, var(--accent), var(--accent-2)); box-shadow: 0 8px 24px rgba(124,77,255,.35); } 
+.brand h1 { margin: 0; font-size: 20px; letter-spacing: .5px; } 
+.nav-links { display: flex; gap: 12px; align-items: center; } 
+.nav-links a { padding: 8px 12px; border-radius: 8px; color: var(--text); } 
+.nav-links a.active, .nav-links a:hover { background: var(--panel); border: 1px solid var(--card-border); } 
+.avatar { width: 28px; height: 28px; border-radius: 999px; background: #22293a; display: inline-grid; place-items: center; font-size: 12px; color: var(--muted); border: 1px solid var(--card-border); }
+
+/* Header layout */ 
+.header { display: grid; grid-template-columns: 1.6fr 1fr; gap: 24px; padding: 24px; margin-top: 12px; } 
+.hero, .summary { background: var(--panel); border: 1px solid var(--card-border); border-radius: 16px; padding: 24px; } 
+.hero { background: radial-gradient(800px 300px at 20% 0%, rgba(124,77,255,.25), transparent), var(--panel); } 
+.hero h2 { margin: 0 0 8px; font-size: 28px; } 
+.hero p { margin: 0 0 12px; color: var(--muted); } 
+.section { margin-top: 24px; } 
+.section h3 { margin: 0 0 8px; font-size: 20px; } 
+.section p { color: var(--muted); margin: 0 0 12px; }
+
+/* Toolbar & inputs */ 
+.toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin: 12px 0; } 
+.select, .input { background: #1a1f2b; border: 1px solid var(--card-border); color: var(--text); border-radius: 10px; padding: 10px 12px; min-width: 180px; }
+
+/* Cards & grid - UPDATED FOR ALIGNMENT */ 
+.grid { 
+  display: grid; 
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); 
+  gap: 16px; 
+  align-items: stretch; /* Makes all cards in a row the same height */
+} 
+
+.card { 
+  display: flex; 
+  flex-direction: column; /* Stacks content vertically */
+  background: var(--card-bg); 
+  border: 1px solid var(--card-border); 
+  border-radius: 14px; 
+  overflow: hidden; 
+  transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; 
+} 
+
+.card:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(0,0,0,.35); border-color: #33415f; } 
+
+.thumb { 
+  width: 100%; 
+  height: 180px; /* Fixed height for image consistency */
+  background: #0c0f16; 
+  display: grid; 
+  place-items: center; 
+  color: var(--muted); 
+  flex-shrink: 0;
+} 
+
+.thumb img { width: 100%; height: 100%; object-fit: cover; } 
+
+.body { 
+  padding: 14px; 
+  display: flex; 
+  flex-direction: column; 
+  gap: 8px; 
+  flex-grow: 1; /* Forces the body to fill the card height */
+} 
+
+.title { font-weight: 600; } 
+.meta { color: var(--muted); font-size: 13px; margin-bottom: 4px; } 
+.actions { 
+  display: flex; 
+  gap: 8px; 
+  margin-top: auto; /* Pushes buttons to the very bottom of the card */
+  padding-top: 10px;
+}
+
+/* Mood chips */ 
+.mood-cards { display: grid; grid-template-columns: repeat(6, 1fr); gap: 12px; } 
+.mood-btn { display: grid; place-items: center; padding: 18px; border: 1px dashed #39445e; border-radius: 14px; background: #1a1f2b; cursor: pointer; transition: transform .2s ease, border-color .2s ease; } 
+.mood-btn:hover { transform: translateY(-2px); border-color: #556183; } 
+.mood-emoji { font-size: 22px; } 
+.mood-label { font-size: 13px; color: var(--muted); }
+
+/* Footer */ 
+.footer { padding: 24px; text-align: center; color: var(--muted); border-top: 1px solid #202434; margin-top: 28px; }
+
+/* Background Mood Classes */
+body.happy { background: radial-gradient(1200px 400px at 10% -10%, var(--happy)33, transparent), var(--bg); }
+body.sad { background: radial-gradient(1200px 400px at 10% -10%, var(--sad)33, transparent), var(--bg); }
+body.romantic { background: radial-gradient(1200px 400px at 10% -10%, var(--romantic)33, transparent), var(--bg); }
+body.relaxed { background: radial-gradient(1200px 400px at 10% -10%, var(--relaxed)33, transparent), var(--bg); }
+body.scared { background: radial-gradient(1200px 400px at 10% -10%, var(--scared)33, transparent), var(--bg); }
+body.energetic { background: radial-gradient(1200px 400px at 10% -10%, var(--happy)33, transparent), var(--bg); }
+body.adventurous { background: radial-gradient(1200px 400px at 10% -10%, var(--adventurous)33, transparent), var(--bg); }
+
+/* Responsive */
+@media (max-width: 960px) { 
+  .header { grid-template-columns: 1fr; } 
+  .grid { grid-template-columns: 1fr 1fr; } 
+  .mood-cards { grid-template-columns: repeat(3, 1fr); } 
+} 
+@media (max-width: 640px) { 
+  .grid { grid-template-columns: 1fr; } 
+  .mood-cards { grid-template-columns: repeat(2, 1fr); } 
+  .nav-inner { flex-direction: column; gap: 10px; } 
+}

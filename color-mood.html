@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Color → Mood — MoodMate</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand"><div class="logo"></div><h1>MoodMate</h1></div>
+    <div class="nav-links">
+      <a href="index.html">Home</a><a href="playlists.html">Playlists</a><a href="movies.html">Movies</a><a href="music.html">Music</a><a href="games.html" class="active">Games</a><a href="profile.html">Profile</a>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <section class="header">
+    <div class="hero">
+      <h2>Color → Mood Translator</h2>
+      <p>Pick a color. We translate it into a mood and picks.</p>
+      <div class="toolbar">
+        <input type="color" id="colorPicker" class="input" />
+        <button id="translateBtn" class="btn primary">Translate</button>
+      </div>
+      <div class="section">
+        <h3>Result</h3>
+        <div id="resultMood" class="meta"></div>
+        <div id="results" class="grid"></div>
+      </div>
+    </div>
+    <div class="summary">
+      <h3>Legend</h3>
+      <p>Blue → Sad/Calm · Pink → Romantic · Yellow → Happy · Green → Relaxed · Red → Scared/Energetic</p>
+    </div>
+  </section>
+</div>
+
+<footer class="footer">© MoodMate — color-mood</footer>
+
+<script src="data.js"></script>
+<script src="script.js"></script>
+<script src="color-mood.js"></script>
+</body>
+</html>

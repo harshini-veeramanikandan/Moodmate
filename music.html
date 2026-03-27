@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodMate — Music</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+<nav class="nav">
+  <div class="nav-inner">
+    <div class="brand">
+      <img src="image.png" alt="MoodMate Logo" class="logo">
+      <h1>MoodMate</h1>
+    </div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="playlists.html">Playlists</a>
+      <a href="movies.html">Movies</a>
+      <a href="music.html">Music</a>
+      <a href="games.html">Games</a>
+      <a href="profile.html">Profile</a>
+    </div>
+  </div>
+</nav>
+
+  <div class="container">
+    <section class="header">
+      <div class="hero">
+        <h2>Music by mood</h2>
+        <p>Pick a mood to see curated tracks. Shuffle for a quick pick. Click a card for lyrics and details.</p>
+        <div class="toolbar">
+          <select id="moodSelect" class="select">
+            <option value="happy">Happy</option>
+            <option value="sad">Sad</option>
+            <option value="romantic">Romantic</option>
+            <option value="relaxed">Relaxed</option>
+            <option value="scared">Scared</option>
+            <option value="energetic">Energetic</option>
+          </select>
+          <button id="showBtn" class="btn primary">Show music</button>
+          <button id="randomBtn" class="btn">Quick shuffle</button>
+        </div>
+      </div>
+      <div class="summary">
+        <h3>Quick pick</h3>
+        <div id="quickMusic" class="card"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <h3>Music</h3>
+      <div id="musicGrid" class="grid"></div>
+    </section>
+  </div>
+
+  <footer class="footer">© MoodMate — music</footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script src="music.js"></script>
+</body>
+</html>

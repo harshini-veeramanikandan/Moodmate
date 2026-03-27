@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MoodMate — Home</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="dark">
+<nav class="nav">
+    <div class="nav-inner">
+      <div class="brand">
+        <img src="image.png" alt="MoodMate Logo" class="logo">
+        <h1>MoodMate</h1>
+      </div>
+      <div class="nav-links">
+        <a class="active" href="index.html">Home</a>
+        <a href="playlists.html">Playlists</a>
+        <a href="movies.html">Movies</a>
+        <a href="music.html">Music</a>
+        <a href="games.html">Games</a>
+        <a href="profile.html">Profile</a>
+        </div>
+    </div>
+  </nav>
+
+  <div class="container">
+
+    <section class="header">
+      <div class="hero">
+        <h2>Your Mood. Your Movies. Your Music.</h2>
+        <p>Discover content that matches how you feel instantly.</p>
+        <div class="toolbar">
+          <a class="btn primary" href="playlists.html">🎧 Explore by Mood</a>
+          <button id="surpriseBtn" class="btn">🎲 Surprise Me</button>
+        </div>
+
+        <div class="section">
+          <h3>Pick a mood</h3>
+          <div class="mood-cards" id="moodCards"></div>
+        </div>
+
+        <div class="section">
+          <h3>Why MoodMate?</h3>
+          <div class="grid">
+            <div class="card"><div class="body"><div class="title">🎬Curated Movies by Mood</div><div class="meta">Handpicked films for every feeling.</div></div></div>
+            <div class="card"><div class="body"><div class="title">🎧Music Playlists</div><div class="meta">Songs that match your vibe.</div></div></div>
+            <div class="card"><div class="body"><div class="title">❤️Save Favorites</div><div class="meta">Build your personal vibe list.</div></div></div>
+            <div class="card"><div class="body"><div class="title">🎮Mood Games</div><div class="meta">Play unique mini-games on the Games page.</div></div></div>
+          </div>
+        </div>
+
+        <div class="section">
+          <h3>How it works</h3>
+          <div class="grid">
+            <div class="card"><div class="body"><div class="title">1️⃣Choose your mood</div><div class="meta">Pick from happy, sad, romantic, relaxed, scared, energetic.</div></div></div>
+            <div class="card"><div class="body"><div class="title">2️⃣Get picks</div><div class="meta">See movies and songs curated for that mood.</div></div></div>
+            <div class="card"><div class="body"><div class="title">3️⃣Save & enjoy</div><div class="meta">Favorite and revisit in Playlists.</div></div></div>
+          </div>
+        </div>
+
+        <div class="section" id="personalSection" style="display:none;">
+          <h3>Welcome back</h3>
+          <div class="card"><div class="body">
+            <div class="title" id="welcomeTitle">Welcome back!</div>
+            <div class="actions">
+              <a class="btn" href="playlists.html">View Favorites</a>
+              <a class="btn" href="movies.html">Continue Movies</a>
+              <a class="btn" href="music.html">Continue Music</a>
+            </div>
+          </div></div>
+        </div>
+
+        <div class="section">
+          <h3>Trending</h3>
+          <div class="grid">
+            <div class="card"><div class="body"><div class="title">🔥 Popular moods</div><div class="meta">Happy, Romantic, Energetic</div></div></div>
+            <div class="card"><div class="body"><div class="title">⭐ Top movies</div><div class="meta">La La Land, The Intouchables, Amélie</div></div></div>
+            <div class="card"><div class="body"><div class="title">🎵 Most played</div><div class="meta">Happy, Perfect, Shake It Off</div></div></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="summary">
+        <h3>Quick picks</h3>
+        <div id="quickMovie" class="card"></div>
+        <div style="height:12px"></div>
+        <div id="quickMusic" class="card"></div>
+      </div>
+    </section>
+  </div>
+
+  <footer class="footer">
+    <div>About MoodMate · Pages · Contact</div>
+    <div class="meta">Tech Stack: HTML, CSS, JS</div>
+  </footer>
+
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      renderNavUser();
+
+      const surpriseBtn = document.getElementById("surpriseBtn");
+      const quickMovie = document.getElementById("quickMovie");
+      const quickMusic = document.getElementById("quickMusic");
+
+      function randomMood() { const moods = Object.keys(moodData); return moods[Math.floor(Math.random() * moods.length)]; }
+      function renderQuick(mood) {
+        applyMoodTheme(mood);
+        const data = moodData[mood] || { movies: [], music: [] };
+        const m = randomPick(data.movies);
+        const t = randomPick(data.music);
+        quickMovie.innerHTML = m ? movieCard(m, mood) : `<div class="body"><div class="title">No movie for "${mood}"</div></div>`;
+        quickMusic.innerHTML = t ? musicCard(t, mood) : `<div class="body"><div class="title">No song for "${mood}"</div></div>`;
+      }
+      surpriseBtn.addEventListener("click", () => renderQuick(randomMood()));
+      renderQuick("happy");
+
+      const moodCards = document.getElementById("moodCards");
+      const moods = [
+        { key: "happy", emoji: "😊", label: "Happy" },
+        { key: "sad", emoji: "😢", label: "Sad" },
+        { key: "romantic", emoji: "❤️", label: "Romantic" },
+        { key: "relaxed", emoji: "🌿", label: "Relaxed" },
+        { key: "scared", emoji: "😱", label: "Scared" },
+        { key: "energetic", emoji: "⚡", label: "Energetic" }
+      ];
+      moodCards.innerHTML = moods.map(m => `
+        <a class="mood-btn" href="playlists.html?mood=${encodeURIComponent(m.key)}">
+          <div class="mood-emoji">${m.emoji}</div>
+          <div class="mood-label">${m.label}</div>
+        </a>
+      `).join("");
+      const session = getSession();
+      const personalSection = document.getElementById("personalSection");
+      if (session) {
+        personalSection.style.display = "block";
+        document.getElementById("welcomeTitle").textContent = `Welcome back, ${session.username} 👋`;
+      }
+    });
+  </script>
+</body>
+</html>
